@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfian Hutasoit — Portofolio Mahasiswa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <img src="assets/profil.jpeg" alt="Foto Profil Alfian Hutasoit" class="profile-photo" />
+      <div class="hero-badge">Mahasiswa Informatika • Universitas Satya Terra Bhinneka</div>
+      <h1>Alfian Hutasoit <span class="handle">(Alfian)</span></h1>
+      <p class="bio">
+        Fokus pada pengembangan aplikasi mobile multiplatform menggunakan Flutter &amp; Dart, 
+        pengolahan citra digital berbasis web, serta analisis data dan riset akademik.
+      </p>
+      <div class="hero-actions">
+        <button id="copyEmailBtn" class="btn-primary" type="button">Salin Email Kontak</button>
+        <a id="whatsappBtn" class="btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Hubungi WhatsApp</a>
+        <span id="copyStatus" class="copy-status" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Daftar Keterampilan</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Mobile Development</h3>
+          <p>Flutter, Dart, Provider State Management, Material 3 UI, Navigator Routing</p>
+        </div>
+        <div class="skill-card">
+          <h3>Web &amp; Image Processing</h3>
+          <p>HTML5 Canvas, CSS3, JavaScript, Filter Spasial, Transformasi Fourier, Deteksi Tepi</p>
+        </div>
+        <div class="skill-card">
+          <h3>Data &amp; Riset</h3>
+          <p>Analisis Jurnal Akademik, Pengolahan Data Statistik, Metodologi Penelitian</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 id="projects-heading">Karya &amp; Proyek</h2>
+        <div class="filter-group" role="group" aria-label="Filter kategori proyek">
+          <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+          <button class="filter-btn" data-filter="mobile" type="button">Mobile</button>
+          <button class="filter-btn" data-filter="web" type="button">Web &amp; Citra</button>
+          <button class="filter-btn" data-filter="riset" type="button">Riset</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Proyek 1: Makanan Ringan -->
+        <article class="project-card" data-category="web">
+          <div>
+            <span class="tag tag-web">Web • Katalog UMKM</span>
+            <h3>Katalog Makanan Ringan (Alfian Snack)</h3>
+            <p>
+              Website katalog produk makanan ringan dengan fitur filter varian rasa (Pedas, Gurih, Manis) 
+              serta tombol pemesanan langsung ke WhatsApp.
+            </p>
+          </div>
+          <a href="makanan-ringan.html" class="project-link">Kunjungi Proyek &rarr;</a>
+        </article>
+
+        <!-- Proyek 2: Katalog Kosmetik -->
+        <article class="project-card" data-category="mobile">
+          <div>
+            <span class="tag tag-mobile">Mobile • Flutter</span>
+            <h3>Prototipe Katalog Produk Kosmetik</h3>
+            <p>
+              Aplikasi katalog interaktif yang memuat 10 item produk kosmetik lengkap dengan 
+              manajemen state menggunakan Provider dan tata letak kartu bersih.
+            </p>
+          </div>
+          <a href="katalog-kosmetik.html" class="project-link">Kunjungi Proyek &rarr;</a>
+        </article>
+
+        <!-- Proyek 3: praktek_11 -->
+        <article class="project-card" data-category="mobile">
+          <div>
+            <span class="tag tag-mobile">Mobile • Flutter</span>
+            <h3>Aplikasi Navigasi Multi-Menu (praktek_11)</h3>
+            <p>
+              Aplikasi Android berbasis Flutter yang mengintegrasikan pola navigasi AppBar, 
+              Dropdown, Floating Action Button, dan Bottom Navigation Bar secara responsif.
+            </p>
+          </div>
+          <a href="detail-proyek.html?proyek=praktek11" class="project-link">Kunjungi Proyek &rarr;</a>
+        </article>
+
+        <!-- Proyek 4: tugas_pertemuan_5 -->
+        <article class="project-card" data-category="mobile">
+          <div>
+            <span class="tag tag-mobile">Mobile • Flutter</span>
+            <h3>Aplikasi Profil Mahasiswa (tugas_pertemuan_5)</h3>
+            <p>
+              Aplikasi identitas dan portofolio mahasiswa dengan fitur unggah foto profil kustom, 
+              pratinjau zoom interaktif, serta integrasi langsung ke WhatsApp.
+            </p>
+          </div>
+          <a href="detail-proyek.html?proyek=profil" class="project-link">Kunjungi Proyek &rarr;</a>
+        </article>
+
+        <!-- Proyek 5: Pengolahan Citra -->
+        <article class="project-card" data-category="web">
+          <div>
+            <span class="tag tag-web">Web • HTML5 Canvas &amp; JS</span>
+            <h3>Web Tools Pengolahan Citra Digital</h3>
+            <p>
+              Aplikasi web untuk inspeksi resolusi, histogram RGB, transformasi Fourier, 
+              filter spasial (Mean, Median, Gaussian), serta perbandingan deteksi tepi Sobel, Prewitt, Roberts, dan Scharr.
+            </p>
+          </div>
+          <a href="detail-proyek.html?proyek=citra" class="project-link">Kunjungi Proyek &rarr;</a>
+        </article>
+
+        <!-- Proyek 6: Jurnal Sinta -->
+        <article class="project-card" data-category="riset">
+          <div>
+            <span class="tag tag-riset">Riset &amp; Analisis Data</span>
+            <h3>Tinjauan Metodologi Jurnal Nasional Sinta</h3>
+            <p>
+              Kompilasi dan evaluasi komparatif terhadap 9 jurnal ilmiah nasional terindeks Sinta 
+              untuk pemetaan metodologi dan perumusan topik penelitian.
+            </p>
+          </div>
+          <a href="detail-proyek.html?proyek=sinta" class="project-link">Kunjungi Proyek &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>&copy; 2026 Alfian Hutasoit (Alfian) — Kelas IF-A-PG</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

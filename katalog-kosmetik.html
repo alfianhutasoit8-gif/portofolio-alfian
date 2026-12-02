@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfian Beauty — Katalog Produk Kosmetik</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #f472b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .banner {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(244, 114, 182, 0.14);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .banner h1 {
+      font-size: 1.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .banner p {
+      color: var(--text-muted);
+      max-width: 65ch;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background-color: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .product-visual {
+      background: linear-gradient(145deg, #0f172a, #172033);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      height: 145px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .product-visual svg {
+      width: 96px;
+      height: 96px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(244, 114, 182, 0.14);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #4ade80;
+      margin-bottom: 0.75rem;
+    }
+
+    .order-btn {
+      display: block;
+      text-align: center;
+      background-color: var(--accent);
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+    }
+
+    .order-btn:hover {
+      background-color: #f9a8d4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">&larr; Kembali ke Portofolio Alfian</a>
+
+    <header class="banner">
+      <div class="badge">Proyek Katalog • Skincare &amp; Kosmetik</div>
+      <h1>Alfian Beauty Catalog</h1>
+      <p>
+        Katalog 10 produk perawatan kulit dan kosmetik pilihan (adaptasi web dari prototipe aplikasi Flutter). 
+        Filter berdasarkan kategori dan pesan langsung melalui WhatsApp.
+      </p>
+    </header>
+
+    <div class="toolbar">
+      <h2>Daftar Produk Kosmetik</h2>
+      <div class="filter-group">
+        <button class="filter-btn active" data-kategori="all" type="button">Semua</button>
+        <button class="filter-btn" data-kategori="skincare" type="button">Skincare</button>
+        <button class="filter-btn" data-kategori="serum" type="button">Serum</button>
+        <button class="filter-btn" data-kategori="sunscreen" type="button">Sunscreen</button>
+        <button class="filter-btn" data-kategori="makeup" type="button">Makeup</button>
+      </div>
+    </div>
+
+    <section class="grid">
+      <!-- 1. Hydrating Facial Wash -->
+      <article class="card" data-kategori="skincare">
+        <div>
+          <div class="product-visual" aria-hidden="true">
+            <svg viewBox="0 0 96 96" fill="none">
+              <path d="M32 18H64L60 72H36L32 18Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5"/>
+              <rect x="38" y="72" width="20" height="10" rx="2" fill="#e2e8f0"/>
+              <rect x="39" y="32" width="18" height="22" rx="3" fill="#f8fafc" opacity="0.9"/>
+              <circle cx="48" cy="43" r="4" fill="#38bdf8"/>
+            </svg>
+          </div>
+          <span class="tag">Skincare</span>
+          <h3>Hydrating Facial Wash</h3>
+          <p>Sabun pembersih wajah lembut dengan pH seimbang untuk menjaga kelembapan kulit (100ml).</p>
+        </div>
+        <div>
+          <div class="price">Rp 45.000</div>
+          <a class="order-btn" href="https://api.whatsapp.com/send?phone=6283872766096&text=Halo%20 Alfian %20Beauty%2C%20saya%20mau%20pesan%20Hydrating%20Facial%20Wash" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 2. Niacinamide Brightening Serum -->
+      <article class="card" data-kategori="serum">
+        <div>
+          <div class="product-visual" aria-hidden="true">
+            <svg viewBox="0 0 96 96" fill="none">
+              <rect x="44" y="12" width="8" height="12" rx="4" fill="#cbd5e1"/>
+              <rect x="40" y="22" width="16" height="8" rx="2" fill="#64748b"/>
+              <rect x="33" y="30" width="30" height="50" rx="8" fill="#f472b6" stroke="#db2777" stroke-width="2.5"/>
+              <rect x="38" y="42" width="20" height="26" rx="3" fill="#fdf2f8"/>
+              <path d="M48 48C48 48 43 54 43 57C43 59.8 45.2 62 48 62C50.8 62 53 59.8 53 57C53 54 48 48 48 48Z" fill="#ec4899"/>
+            </svg>
+          </div>
+          <span class="tag">Serum</span>
+          <h3>Niacinamide Brightening Serum</h3>
+          <p>Serum pencerah wajah dengan kandungan Niacinamide 10% untuk menyamarkan noda hitam (20ml).</p>
+        </div>
+        <div>
+          <div class="price">Rp 85.000</div>
+          <a class="order-btn" href="https://api.whatsapp.com/send?phone=6283872766096&text=Halo%20Alfian%20Beauty%2C%20saya%20mau%20pesan%20Niacinamide%20Brightening%20Serum" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 3. UV Shield Sunscreen SPF 50 -->
+      <article class="card" data-kategori="sunscreen">
+        <div>
+          <div class="product-visual" aria-hidden="true">
+            <svg viewBox="0 0 96 96" fill="none">
+              <path d="M31 18H65L61 72H35L31 18Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+              <rect x="38" y="72" width="20" height="10" rx="2" fill="#f8fafc"/>
+              <circle cx="48" cy="42" r="9" fill="#fef08a" stroke="#ea580c" stroke-width="2"/>
+              <path d="M48 28V31M48 53V56M34 42H37M59 42H62" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="tag">Sunscreen</span>
+          <h3>UV Shield Sunscreen SPF 50</h3>
+          <p>Tabir surya ringan tanpa whitecast dengan perlindungan maksimal terhadap sinar UVA &amp; UVB (40ml).</p>
+        </div>
+        <div>
+          <div class="price">Rp 65.000</div>
+          <a class="order-btn" href="https://api.whatsapp.com/send?phone=6283872766096&text=Halo%20Alfian%20Beauty%2C%20saya%20mau%20pesan%20UV%20Shield%20Sunscreen%20SPF%2050" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 4. Velvet Matte Lip Cream -->
+      <article class="card" data-kategori="makeup">
+        <div>
+          <div class="product-visual" aria-hidden="true">
+            <svg viewBox="0 0 96 96" fill="none">
+              <rect x="38" y="48" width="20" height="34" rx="4" fill="#334155" stroke="#64748b" stroke-width="2"/>
+              <rect x="40" y="34" width="16" height="14" fill="#cbd5e1"/>
+              <path d="M42 34V20L54 14V34H42Z" fill="#e11d48" stroke="#be123c" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="tag">Makeup</span>
+          <h3>Velvet Matte Lip Cream</h3>
+          <p>Lip cream bertekstur lembut dengan hasil akhir matte ringan dan tahan lama sepanjang hari (4g).</p>
+        </div>
+        <div>
+          <div class="price">Rp 55.000</div>
+          <a class="order-btn" href="https://api.whatsapp.com/send?phone=6283872766096&text=Halo%20Alfian%20Beauty%2C%20saya%20mau%20pesan%20Velvet%20Matte%20Lip%20Cream" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 5. Ceramide Barrier Moisturizer -->
+      <article class="card" data-kategori="skincare">
+        <div>
+          <div class="product-visual" aria-hidden="true">
+            <svg viewBox="0 0 96 96" fill="none">
+              <rect x="26" y="42" width="44" height="34" rx="8" fill="#a78bfa" stroke="#7c3aed" stroke-width="2.5"/>
+              <rect x="24" y="30" width="48" height="13" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="34" y="52" width="28" height="14" rx="3" fill="#ede9fe"/>
+            </svg>
+          </div>
+          <span class="tag">Skincare</span>
+          <h3>Ceramide Barrier Moisturizer</h3>
+          <p>Pelembap gel-cream dengan 5x Ceramide untuk menenangkan kemerahan dan mengunci hidrasi (30g).</p>
+        </div>
+        <div>
+          <div class="price">Rp 79.000</div>
+          <a class="order-btn" href="https://api.whatsapp.com/send?phone=6283872766096&text=Halo%20Alfian%20Beauty%2C%20saya%20mau%20pesan%20Ceramide%20Barrier%20Moisturizer" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 6. Hyaluronic Hydrating Serum -->
+      <article class="card" data-kategori="serum">
+        <div>
+          <div class="product-visual" aria-hidden="true">
+            <svg viewBox="0 0 96 96" fill="none">
+              <rect x="44" y="12" width="8" height="12" rx="4" fill="#cbd5e1"/>
+              <rect x="40" y="22" width="16" height="8" rx="2" fill="#475569"/>
+              <rect x="33" y="30" width="30" height="50" rx="8" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.5"/>
+              <rect x="38" y="42" width="20" height="26" rx="3" fill="#f0f9ff"/>
+              <path d="M48 48C48 48 43 54 43 57C43 59.8 45.2 62 48 62C50.8 62 53 59.8 53 57C53 54 48 48 48 48Z" fill="#0284c7"/>
+            </svg>
+          </div>
+          <span class="tag">Serum</span>
+          <h3>Hyaluronic Hydrating Serum</h3>
+          <p>Serum hidrasi intensif untuk kulit kering agar tampak kenyal, halus, dan bercahaya (20ml).</p>
+        </div>
+        <div>
+          <div class="price">Rp 82.000</div>
+          <a class="order-btn" href="https://api.whatsapp.com/send?phone=6283872766096&text=Halo%20Alfian%20Beauty%2C%20saya%20mau%20pesan%20Hyaluronic%20Hydrating%20Serum" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 7. Soothing Centella Toner -->
+      <article class="card" data-kategori="skincare">
+        <div>
+          <div class="product-visual" aria-hidden="true">
+            <svg viewBox="0 0 96 96" fill="none">
+              <rect x="41" y="14" width="14" height="12" rx="3" fill="#e2e8f0"/>
+              <rect x="33" y="26" width="30" height="56" rx="9" fill="#34d399" stroke="#059669" stroke-width="2.5"/>
+              <rect x="38" y="40" width="20" height="26" rx="3" fill="#ecfdf5"/>
+              <path d="M44 56C44 50 50 47 53 50C51 55 47 57 44 56Z" fill="#10b981"/>
+            </svg>
+          </div>
+          <span class="tag">Skincare</span>
+          <h3>Soothing Centella Toner</h3>
+          <p>Toner penyegar wajah dengan ekstrak Centella Asiatica untuk menenangkan kulit sensitif (120ml).</p>
+        </div>
+        <div>
+          <div class="price">Rp 52.000</div>
+          <a class="order-btn" href="https://api.whatsapp.com/send?phone=6283872766096&text=Halo%20Alfian%20Beauty%2C%20saya%20mau%20pesan%20Soothing%20Centella%20Toner" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 8. Flawless Cushion Compact -->
+      <article class="card" data-kategori="makeup">
+        <div>
+          <div class="product-visual" aria-hidden="true">
+            <svg viewBox="0 0 96 96" fill="none">
+              <circle cx="48" cy="52" r="26" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5"/>
+              <circle cx="48" cy="52" r="18" fill="#fde68a" stroke="#d97706" stroke-width="1.8"/>
+              <ellipse cx="48" cy="24" rx="18" ry="6" fill="#f472b6" stroke="#be185d" stroke-width="2"/>
+            </svg>
+          </div>
+          <span class="tag">Makeup</span>
+          <h3>Flawless Cushion Compact</h3>
+          <p>Bedak cushion dengan daya tutup natural dan formula ringan untuk tampilan wajah merata (15g).</p>
+        </div>
+        <div>
+          <div class="price">Rp 95.000</div>
+          <a class="order-btn" href="https://api.whatsapp.com/send?phone=6283872766096&text=Halo%20Alfian%20Beauty%2C%20saya%20mau%20pesan%20Flawless%20Cushion%20Compact" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 9. Aqua Sun Mist Spray SPF 45 -->
+      <article class="card" data-kategori="sunscreen">
+        <div>
+          <div class="product-visual" aria-hidden="true">
+            <svg viewBox="0 0 96 96" fill="none">
+              <rect x="42" y="14" width="12" height="12" rx="2" fill="#f8fafc"/>
+              <rect x="35" y="26" width="26" height="56" rx="7" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
+              <circle cx="48" cy="50" r="8" fill="#ffedd5"/>
+              <path d="M58 18L66 15M58 21L67 21" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="tag">Sunscreen</span>
+          <h3>Aqua Sun Mist Spray SPF 45</h3>
+          <p>Sunscreen semprot praktis yang mudah diaplikasikan ulang di atas riasan wajah (60ml).</p>
+        </div>
+        <div>
+          <div class="price">Rp 68.000</div>
+          <a class="order-btn" href="https://api.whatsapp.com/send?phone=6283872766096&text=Halo%20Alfian%20Beauty%2C%20saya%20mau%20pesan%20Aqua%20Sun%20Mist%20Spray" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 10. Glossy Berry Lip Tint -->
+      <article class="card" data-kategori="makeup">
+        <div>
+          <div class="product-visual" aria-hidden="true">
+            <svg viewBox="0 0 96 96" fill="none">
+              <rect x="41" y="16" width="14" height="20" rx="3" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="39" y="36" width="18" height="44" rx="6" fill="#fb7185" stroke="#be123c" stroke-width="2.5"/>
+              <rect x="43" y="46" width="10" height="22" rx="2" fill="#ffe4e6" opacity="0.85"/>
+            </svg>
+          </div>
+          <span class="tag">Makeup</span>
+          <h3>Glossy Berry Lip Tint</h3>
+          <p>Pewarna bibir berbahan dasar air dengan kilau alami dan ekstrak vitamin E agar bibir lembap (5ml).</p>
+        </div>
+        <div>
+          <div class="price">Rp 48.000</div>
+          <a class="order-btn" href="https://api.whatsapp.com/send?phone=6283872766096&text=Halo%20Alfian%20Beauty%2C%20saya%20mau%20pesan%20Glossy%20Berry%20Lip%20Tint" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".card");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const kategori = btn.getAttribute("data-kategori");
+
+        cards.forEach((card) => {
+          if (kategori === "all" || card.getAttribute("data-kategori") === kategori) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

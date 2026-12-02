@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfian Snack — Katalog Makanan Ringan</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .banner {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .banner h1 {
+      font-size: 1.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .banner p {
+      color: var(--text-muted);
+      max-width: 65ch;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background-color: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 0.9rem;
+      background-color: #0f172a;
+      display: block;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #4ade80;
+      margin-bottom: 0.75rem;
+    }
+
+    .order-btn {
+      display: block;
+      text-align: center;
+      background-color: var(--accent);
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+    }
+
+    .order-btn:hover {
+      background-color: #fbbf24;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">&larr; Kembali ke Portofolio Alfian</a>
+
+    <header class="banner">
+      <div class="badge">Proyek Web UMKM • Katalog Makanan Ringan</div>
+      <h1>Alfian Snack Medan</h1>
+      <p>
+        Katalog jajanan dan makanan ringan rumahan dengan pilihan rasa pedas, gurih, dan manis. 
+        Pilih varian favoritmu dan pesan langsung melalui WhatsApp.
+      </p>
+    </header>
+
+    <div class="toolbar">
+      <h2>Daftar Menu Cemilan</h2>
+      <div class="filter-group">
+        <button class="filter-btn active" data-rasa="all" type="button">Semua</button>
+        <button class="filter-btn" data-rasa="pedas" type="button">Pedas</button>
+        <button class="filter-btn" data-rasa="gurih" type="button">Gurih</button>
+        <button class="filter-btn" data-rasa="manis" type="button">Manis</button>
+      </div>
+    </div>
+
+    <section class="grid">
+      <!-- 1. Basreng Daun Jeruk -->
+      <article class="card" data-rasa="pedas">
+        <div>
+          <img src="assets/Basreng Daun Jeruk.jpg" alt="Basreng Daun Jeruk" class="product-img" />
+          <span class="tag">Pedas</span>
+          <h3>Basreng Daun Jeruk</h3>
+          <p>Bakso goreng renyah dengan bumbu cabai bubuk pedas dan aroma daun jeruk segar (200g).</p>
+        </div>
+        <div>
+          <div class="price">Rp 15.000</div>
+          <a class="order-btn" href="https://api.whatsapp.com/send?phone=6283872766096&text=Halo%20Alfian%20Snack%2C%20saya%20mau%20pesan%20Basreng%20Daun%20Jeruk" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 2. Keripik Singkong Balado -->
+      <article class="card" data-rasa="pedas">
+        <div>
+          <img src="assets/Keripik Singkong Balad.jpg" alt="Keripik Singkong Balado" class="product-img" />
+          <span class="tag">Pedas</span>
+          <h3>Keripik Singkong Balado</h3>
+          <p>Irisan singkong tipis berbalut sambal balado karamel pedas manis khas rumahan (250g).</p>
+        </div>
+        <div>
+          <div class="price">Rp 14.000</div>
+          <a class="order-btn" href="https://api.whatsapp.com/send?phone=6283872766096&text=Halo%20Alfian%20Snack%2C%20saya%20mau%20pesan%20Keripik%20Singkong%20Balado" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 3. Makaroni Keju Asin -->
+      <article class="card" data-rasa="gurih">
+        <div>
+          <img src="assets/Makaroni Keju Asin.jpg" alt="Makaroni Keju Asin" class="product-img" />
+          <span class="tag">Gurih</span>
+          <h3>Makaroni Keju Asin</h3>
+          <p>Makaroni bantat kriuk dengan taburan bumbu keju gurih melimpah (200g).</p>
+        </div>
+        <div>
+          <div class="price">Rp 12.000</div>
+          <a class="order-btn" href="https://api.whatsapp.com/send?phone=6283872766096&text=Halo%20Alfian%20Snack%2C%20saya%20mau%20pesan%20Makaroni%20Keju%20Asin" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+        </div>
+      </article>
+
+      <!-- 4. Keripik Pisang Cokelat Lumer -->
+      <article class="card" data-rasa="manis">
+        <div>
+          <img src="assets/Keripik Pisang Cokelat Lumer.jpg" alt="Keripik Pisang Cokelat Lumer" class="product-img" />
+          <span class="tag">Manis</span>
+          <h3>Keripik Pisang Cokelat Lumer</h3>
+          <p>Keripik pisang kepok renyah dibalut lelehan cokelat premium yang tidak mudah melempem (200g).</p>
+        </div>
+        <div>
+          <div class="price">Rp 18.000</div>
+          <a class="order-btn" href="https://api.whatsapp.com/send?phone=6283872766096&text=Halo%20Alfian%20Snack%2C%20saya%20mau%20pesan%20Keripik%20Pisang%20Cokelat" target="_blank" rel="noopener noreferrer">Pesan Sekarang</a>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".card");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const rasa = btn.getAttribute("data-rasa");
+
+        cards.forEach((card) => {
+          if (rasa === "all" || card.getAttribute("data-rasa") === rasa) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

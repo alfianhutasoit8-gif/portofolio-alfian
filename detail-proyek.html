@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Proyek — Alfian Hutasoit</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-2: #162032;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #4ade80;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 3rem;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      transition: background 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(56, 189, 248, 0.24);
+    }
+
+    .switcher {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .switch-btn {
+      background-color: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .switch-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .switch-btn.active {
+      background-color: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Main Split Layout */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .info-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    .desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .tech-list {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+
+    .tech-pill {
+      font-size: 0.78rem;
+      font-weight: 500;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 0.3rem 0.7rem;
+      border-radius: 7px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Feature Cards */
+    .feature-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .f-card {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+
+    .f-card strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .f-card span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Right Panel: Interactive Preview */
+    .preview-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .preview-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .live-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    /* Smartphone Frame */
+    .phone-frame {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      background-color: #090d16;
+      border: 3px solid #475569;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      min-height: 490px;
+      position: relative;
+    }
+
+    .phone-statusbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background-color: #0f172a;
+    }
+
+    .phone-notch {
+      width: 72px;
+      height: 12px;
+      background: #020617;
+      border-radius: 999px;
+    }
+
+    .phone-appbar {
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      color: #ffffff;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .phone-appbar-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .phone-dropdown {
+      background: rgba(15, 23, 42, 0.45);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      padding: 0.25rem 0.45rem;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .phone-dropdown option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    .phone-body {
+      flex: 1;
+      padding: 0.9rem;
+      background-color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      overflow-y: auto;
+    }
+
+    .app-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 0.7rem 0.8rem;
+      font-size: 0.8rem;
+    }
+
+    .app-card-title {
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 0.2rem;
+      font-size: 0.82rem;
+    }
+
+    .app-card p {
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+
+    .app-stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .app-stat {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 0.6rem;
+      text-align: center;
+    }
+
+    .app-stat strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--green);
+    }
+
+    .app-stat span {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .phone-fab {
+      position: absolute;
+      right: 16px;
+      bottom: 64px;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-fab:hover {
+      background: #7dd3fc;
+    }
+
+    .phone-bottomnav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #1e293b;
+      border-top: 1px solid #334155;
+      padding: 0.45rem 0.25rem;
+    }
+
+    .nav-tab {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.3rem;
+      border-radius: 6px;
+    }
+
+    .nav-tab.active {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    /* Quick Add Modal inside phone */
+    .fab-form {
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      border-radius: 10px;
+      padding: 0.7rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .fab-form.open {
+      display: flex;
+    }
+
+    .fab-form input {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f8fafc;
+      padding: 0.4rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+    }
+
+    .fab-form button {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 0.38rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Profile Phone Styles */
+    .mini-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #38bdf8;
+      margin: 0 auto 0.4rem;
+      display: block;
+    }
+
+    .skill-chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+
+    .skill-chip {
+      background: rgba(56, 189, 248, 0.14);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 999px;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    /* Canvas & Data Tools */
+    .tool-controls {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .tool-btn {
+      background: var(--bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .tool-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    canvas {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--accent);
+    }
+
+    @media (max-width: 820px) {
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="back-link">&larr; Kembali ke Portofolio Alfian</a>
+      <div class="switcher" id="projectSwitcher">
+        <button class="switch-btn" data-id="praktek11" type="button">praktek_11</button>
+        <button class="switch-btn" data-id="profil" type="button">tugas_pertemuan_5</button>
+        <a class="switch-btn" href="katalog-kosmetik.html">Katalog Kosmetik</a>
+        <a class="switch-btn" href="makanan-ringan.html">Alfian Snack</a>
+        <button class="switch-btn" data-id="citra" type="button">Pengolahan Citra</button>
+        <button class="switch-btn" data-id="sinta" type="button">Jurnal Sinta</button>
+      </div>
+    </nav>
+
+    <main id="projectContent"></main>
+  </div>
+
+  <script>
+    const projectsData = {
+      praktek11: {
+        badge: "Mobile App • Flutter & Dart",
+        status: "Praktikum Selesai",
+        title: "Aplikasi Navigasi Multi-Menu (praktek_11)",
+        desc: "Aplikasi mobile mahasiswa berbasis Flutter dengan arsitektur navigasi lengkap yang menggabungkan AppBar dinamis, Dropdown Menu, Floating Action Button (FAB), dan Bottom Navigation Bar untuk pengelolaan aktivitas kuliah.",
+        tech: ["Flutter", "Dart", "Material 3", "BottomNavigationBar", "FloatingActionButton", "DropdownMenu"],
+        features: [
+          { title: "AppBar & Dropdown Dinamis", desc: "Judul AppBar dan isi layar berubah otomatis sesuai menu dropdown yang dipilih." },
+          { title: "Bottom Navigation 3 Menu", desc: "Perpindahan cepat antara halaman Beranda, Jadwal Kuliah, dan Profil Mahasiswa." },
+          { title: "Floating Action Button (+)", desc: "Tombol aksi cepat melayang untuk menambahkan catatan tugas atau jadwal baru." },
+          { title: "Antarmuka Material 3", desc: "Komponen kartu informatif yang responsif di berbagai resolusi layar Android." }
+        ],
+        demoType: "praktek11"
+      },
+      profil: {
+        badge: "Mobile App • Flutter & Dart",
+        status: "Praktikum Selesai",
+        title: "Aplikasi Profil Mahasiswa (tugas_pertemuan_5)",
+        desc: "Aplikasi kartu identitas dan portofolio mahasiswa interaktif berbasis Flutter yang mendukung kustomisasi foto profil, pratinjau zoom, kartu keahlian interaktif, dan integrasi langsung ke WhatsApp.",
+        tech: ["Flutter", "Dart", "Image Picker", "InteractiveViewer", "URL Launcher"],
+        features: [
+          { title: "Kustomisasi Foto Profil", desc: "Memilih dan mengganti foto profil langsung dari penyimpanan perangkat." },
+          { title: "Pratinjau Zoom Interaktif", desc: "Mendukung gestur cubit (pinch-to-zoom) untuk melihat detail foto profil." },
+          { title: "Kartu Keahlian Interaktif", desc: "Setiap lencana skill dapat diklik untuk menampilkan rincian penguasaan teknologi." },
+          { title: "Integrasi WhatsApp Langsung", desc: "Menghubungkan pengunjung langsung ke ruang obrolan WhatsApp mahasiswa." }
+        ],
+        demoType: "profil"
+      },
+      citra: {
+        badge: "Web App • HTML5 Canvas & JS",
+        status: "Live Browser Tool",
+        title: "Web Tools Pengolahan Citra Digital",
+        desc: "Aplikasi pengolahan citra berbasis HTML5 Canvas dan JavaScript murni untuk menganalisis karakteristik piksel, histogram warna RGB, filter spasial, serta perbandingan operator deteksi tepi.",
+        tech: ["HTML5 Canvas", "JavaScript ES6", "ImageData API", "Sobel & Prewitt", "Fourier Transform"],
+        features: [
+          { title: "Inspeksi Histogram RGB", desc: "Visualisasi distribusi intensitas kanal Merah, Hijau, dan Biru secara real-time." },
+          { title: "Filter Spasial", desc: "Penerapan kernel Mean, Median, Gaussian Blur, dan Sharpen pada piksel gambar." },
+          { title: "Deteksi Tepi Multi-Operator", desc: "Komparasi hasil deteksi tepi Sobel, Prewitt, Roberts, dan Scharr." },
+          { title: "Transformasi Fourier 2D", desc: "Analisis spektrum frekuensi citra langsung di browser tanpa server." }
+        ],
+        demoType: "citra"
+      },
+      sinta: {
+        badge: "Riset & Analisis Akademik",
+        status: "9 Jurnal Terkaji",
+        title: "Tinjauan Metodologi Jurnal Nasional Sinta",
+        desc: "Kompilasi sistematis dan evaluasi komparatif terhadap 9 artikel jurnal ilmiah nasional terindeks Sinta untuk memetakan tren metode machine learning dan pengolahan citra.",
+        tech: ["Literature Review", "Jurnal Sinta", "Analisis Komparatif", "Pemetaan Riset"],
+        features: [
+          { title: "Evaluasi 9 Jurnal Nasional", desc: "Ekstraksi tujuan, dataset, algoritma, dan hasil akurasi tiap artikel." },
+          { title: "Pemetaan Metode AI & Citra", desc: "Pengelompokan pendekatan klasifikasi, clustering, dan deteksi tepi." },
+          { title: "Identifikasi Research Gap", desc: "Menemukan peluang pengembangan topik penelitian lanjutan." },
+          { title: "Ringkasan Terstruktur", desc: "Disusun dalam tabel matriks literatur dan bahan presentasi akademik." }
+        ],
+        demoType: "sinta"
+      }
+    };
+
+    const contentEl = document.getElementById("projectContent");
+    const switchButtons = document.querySelectorAll(".switch-btn[data-id]");
+
+    let extraTasks = ["Tugas Hosting Vercel (KW_IF-A-PG)"];
+
+    function renderProject(id) {
+      const data = projectsData[id] || projectsData.praktek11;
+
+      switchButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-id") === id);
+      });
+
+      const techHtml = data.tech.map((t) => `<span class="tech-pill">${t}</span>`).join("");
+      const featuresHtml = data.features.map((f) => `
+        <div class="f-card">
+          <strong>${f.title}</strong>
+          <span>${f.desc}</span>
+        </div>
+      `).join("");
+
+      let rightPanelHtml = "";
+
+      if (data.demoType === "praktek11") {
+        rightPanelHtml = `
+          <div class="preview-header">
+            <span class="preview-label">Simulasi Aplikasi HP</span>
+            <span class="live-dot">Interaktif</span>
+          </div>
+          <div class="phone-frame">
+            <div class="phone-statusbar">
+              <span>16:45</span>
+              <div class="phone-notch"></div>
+              <span>5G • 94%</span>
+            </div>
+            <div class="phone-appbar">
+              <span class="phone-appbar-title" id="phoneTitle">Info Akademik</span>
+              <select class="phone-dropdown" id="appDropdown" aria-label="Pilih Menu">
+                <option value="akademik">Info Akademik</option>
+                <option value="jadwal">Jadwal Kuliah</option>
+                <option value="tugas">Manajemen Tugas</option>
+                <option value="profil">Profil Mahasiswa</option>
+              </select>
+            </div>
+            <div class="phone-body" id="phoneBody"></div>
+            <button class="phone-fab" id="fabBtn" title="Tambah Tugas Baru" type="button">+</button>
+            <div class="phone-bottomnav">
+              <button class="nav-tab active" data-menu="akademik" type="button">Beranda</button>
+              <button class="nav-tab" data-menu="jadwal" type="button">Jadwal</button>
+              <button class="nav-tab" data-menu="profil" type="button">Profil</button>
+            </div>
+          </div>
+        `;
+      } else if (data.demoType === "profil") {
+        rightPanelHtml = `
+          <div class="preview-header">
+            <span class="preview-label">Pratinjau Aplikasi Profil</span>
+            <span class="live-dot">Interaktif</span>
+          </div>
+          <div class="phone-frame">
+            <div class="phone-statusbar">
+              <span>16:45</span>
+              <div class="phone-notch"></div>
+              <span>Wi-Fi • 100%</span>
+            </div>
+            <div class="phone-appbar">
+              <span class="phone-appbar-title">Profil Mahasiswa</span>
+              <span style="font-size:0.72rem;opacity:0.85;">UT Medan</span>
+            </div>
+            <div class="phone-body">
+              <div class="app-card" style="text-align:center;">
+                <img src="assets/profil.jpeg" alt="Alfian" class="mini-avatar" onerror="this.style.display='none'" />
+                <div class="app-card-title" style="font-size:0.95rem;">Alfian Hutasoit (Alfian)</div>
+                <p>Informatika • Universitas Satya Terra Bhinneka</p>
+              </div>
+              <div class="app-card">
+                <div class="app-card-title">Klik Keahlian untuk Detail:</div>
+                <div class="skill-chip-group">
+                  <button class="skill-chip" type="button" onclick="showSkillDetail('Flutter & Dart: Pengembangan aplikasi Android responsif dengan Provider.')">Flutter &amp; Dart</button>
+                  <button class="skill-chip" type="button" onclick="showSkillDetail('Image Processing: Filter spasial, histogram RGB & deteksi tepi Canvas.')">Citra Digital</button>
+                  <button class="skill-chip" type="button" onclick="showSkillDetail('Analisis Data: Clustering hierarkis, Naive Bayes & kajian jurnal Sinta.')">Analisis Data</button>
+                </div>
+                <p id="skillDetailText" style="margin-top:0.55rem;color:#4ade80;">Pilih salah satu chip keahlian di atas.</p>
+              </div>
+              <div class="app-card" style="text-align:center;">
+                <a href="https://api.whatsapp.com/send?phone=6283872766096&text=Halo%20Alfian" target="_blank" rel="noopener noreferrer" style="display:block;background:#22c55e;color:#0f172a;font-weight:700;padding:0.45rem;border-radius:8px;text-decoration:none;font-size:0.78rem;">Hubungi via WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (data.demoType === "citra") {
+        rightPanelHtml = `
+          <div class="preview-header">
+            <span class="preview-label">Simulasi Filter Canvas</span>
+            <span class="live-dot">Live Render</span>
+          </div>
+          <div class="tool-controls">
+            <button class="tool-btn active" type="button" onclick="drawSampleCanvas(this, 'normal')">Citra Asli</button>
+            <button class="tool-btn" type="button" onclick="drawSampleCanvas(this, 'gray')">Grayscale</button>
+            <button class="tool-btn" type="button" onclick="drawSampleCanvas(this, 'sobel')">Deteksi Tepi</button>
+          </div>
+          <canvas id="sampleCanvas" width="360" height="190"></canvas>
+          <div class="app-card">
+            <div class="app-card-title" id="canvasCaption">Mode: Citra RGB Asli (360 × 190 px)</div>
+            <p>Klik tombol mode di atas untuk melihat transformasi piksel secara langsung menggunakan HTML5 Canvas 2D Context.</p>
+          </div>
+        `;
+      } else if (data.demoType === "sinta") {
+        rightPanelHtml = `
+          <div class="preview-header">
+            <span class="preview-label">Matriks Kajian Literatur</span>
+            <span class="live-dot">9 Jurnal</span>
+          </div>
+          <div class="app-stat-row" style="margin-bottom:0.85rem;">
+            <div class="app-stat"><strong>9</strong><span>Artikel Sinta</span></div>
+            <div class="app-stat"><strong>3</strong><span>Bidang Utama</span></div>
+          </div>
+          <div class="app-card">
+            <table>
+              <thead><tr><th>Topik Kajian</th><th>Jurnal</th><th>Metode</th></tr></thead>
+              <tbody>
+                <tr><td>Data Mining &amp; ML</td><td>4</td><td>Naive Bayes, Clustering</td></tr>
+                <tr><td>Citra Digital</td><td>3</td><td>Sobel, Filter Spasial</td></tr>
+                <tr><td>Aplikasi Mobile</td><td>2</td><td>Flutter, Web Responsif</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      contentEl.innerHTML = `
+        <div class="showcase-grid">
+          <section class="info-panel">
+            <div class="badge-row">
+              <span class="badge">${data.badge}</span>
+              <span class="status-pill">${data.status}</span>
+            </div>
+            <h1>${data.title}</h1>
+            <p class="desc">${data.desc}</p>
+            <div class="tech-list">${techHtml}</div>
+            <div class="section-title">Fitur &amp; Komponen Utama</div>
+            <div class="feature-cards">${featuresHtml}</div>
+          </section>
+          <aside class="preview-panel">
+            ${rightPanelHtml}
+          </aside>
+        </div>
+      `;
+
+      if (data.demoType === "praktek11") {
+        initPraktek11Phone();
+      } else if (data.demoType === "citra") {
+        drawSampleCanvas(document.querySelector(".tool-btn.active"), "normal");
+      }
+    }
+
+    function initPraktek11Phone() {
+      const dropdown = document.getElementById("appDropdown");
+      const titleEl = document.getElementById("phoneTitle");
+      const bodyEl = document.getElementById("phoneBody");
+      const navTabs = document.querySelectorAll(".nav-tab");
+      const fabBtn = document.getElementById("fabBtn");
+
+      function renderScreen(menu) {
+        dropdown.value = menu;
+        navTabs.forEach((t) => t.classList.toggle("active", t.getAttribute("data-menu") === menu));
+
+        const titles = {
+          akademik: "Info Akademik",
+          jadwal: "Jadwal Kuliah",
+          tugas: "Manajemen Tugas",
+          profil: "Profil Mahasiswa"
+        };
+        titleEl.textContent = titles[menu] || "Info Akademik";
+
+        const taskItemsHtml = extraTasks.map((t) => `<p>• ${t}</p>`).join("");
+
+        let screenHtml = "";
+        if (menu === "akademik") {
+          screenHtml = `
+            <div class="app-stat-row">
+              <div class="app-stat"><strong>20</strong><span>SKS Aktif</span></div>
+              <div class="app-stat"><strong>3.82</strong><span>IPK Kumulatif</span></div>
+            </div>
+            <div class="app-card">
+              <div class="app-card-title">Pengumuman Kampus</div>
+              <p>Batas pengumpulan tugas Praktikum Cloud &amp; PaaS (Vercel) hingga Jumat, 4 Desember 2026.</p>
+            </div>
+            <div class="app-card">
+              <div class="app-card-title">Catatan Tugas Aktif (${extraTasks.length})</div>
+              ${taskItemsHtml}
+            </div>
+          `;
+        } else if (menu === "jadwal") {
+          screenHtml = `
+            <div class="app-card">
+              <div class="app-card-title">Senin • 08:00 WIB</div>
+              <p>Pemrograman Perangkat Bergerak (Flutter)</p>
+            </div>
+            <div class="app-card">
+              <div class="app-card-title">Rabu • 10:30 WIB</div>
+              <p>Pengolahan Citra Digital &amp; Komputasi Web</p>
+            </div>
+            <div class="app-card">
+              <div class="app-card-title">Jumat • 13:30 WIB</div>
+              <p>Pembelajaran Mesin &amp; Analisis Data</p>
+            </div>
+          `;
+        } else if (menu === "tugas") {
+          screenHtml = `
+            <div class="app-card">
+              <div class="app-card-title">Daftar Tugas Kuliah (${extraTasks.length})</div>
+              ${taskItemsHtml}
+              <p>• Analisis Divisive Clustering (Selesai)</p>
+            </div>
+            <div class="app-card">
+              <div class="app-card-title">Tips</div>
+              <p>Tekan tombol <strong>+</strong> di kanan bawah untuk menambah tugas baru secara langsung.</p>
+            </div>
+          `;
+        } else if (menu === "profil") {
+          screenHtml = `
+            <div class="app-card" style="text-align:center;">
+              <img src="assets/profil.jpeg" alt="Alfian" class="mini-avatar" onerror="this.style.display='none'" />
+              <div class="app-card-title">Alfian Hutasoit (Alfian)</div>
+              <p>Kelas KW_IF-A-PG • Universitas </p>
+            </div>
+          `;
+        }
+
+        bodyEl.innerHTML = screenHtml + `
+          <div class="fab-form" id="fabForm">
+            <input type="text" id="newTaskInput" placeholder="Ketik nama tugas baru..." />
+            <button type="button" id="saveTaskBtn">Simpan ke Daftar</button>
+          </div>
+        `;
+
+        document.getElementById("saveTaskBtn").addEventListener("click", () => {
+          const val = document.getElementById("newTaskInput").value.trim();
+          if (val) {
+            extraTasks.unshift(val);
+            renderScreen("tugas");
+          }
+        });
+      }
+
+      dropdown.addEventListener("change", (e) => renderScreen(e.target.value));
+      navTabs.forEach((tab) => {
+        tab.addEventListener("click", () => renderScreen(tab.getAttribute("data-menu")));
+      });
+      fabBtn.addEventListener("click", () => {
+        const form = document.getElementById("fabForm");
+        form.classList.toggle("open");
+        if (form.classList.contains("open")) {
+          document.getElementById("newTaskInput").focus();
+        }
+      });
+
+      renderScreen("akademik");
+    }
+
+    function showSkillDetail(text) {
+      const el = document.getElementById("skillDetailText");
+      if (el) el.textContent = text;
+    }
+
+    function drawSampleCanvas(btn, mode) {
+      if (btn) {
+        document.querySelectorAll(".tool-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      const canvas = document.getElementById("sampleCanvas");
+      const caption = document.getElementById("canvasCaption");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = mode === "sobel" ? "#020617" : "#0f172a";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (mode === "sobel") {
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(30, 35, 85, 110);
+        ctx.beginPath();
+        ctx.arc(185, 90, 50, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(295, 35);
+        ctx.lineTo(340, 145);
+        ctx.lineTo(250, 145);
+        ctx.closePath();
+        ctx.stroke();
+        if (caption) caption.textContent = "Mode: Deteksi Tepi Sobel (Ekstraksi Kontur Objek)";
+      } else {
+        ctx.fillStyle = mode === "gray" ? "#64748b" : "#38bdf8";
+        ctx.fillRect(30, 35, 85, 110);
+
+        ctx.fillStyle = mode === "gray" ? "#94a3b8" : "#f59e0b";
+        ctx.beginPath();
+        ctx.arc(185, 90, 50, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = mode === "gray" ? "#cbd5e1" : "#34d399";
+        ctx.beginPath();
+        ctx.moveTo(295, 35);
+        ctx.lineTo(340, 145);
+        ctx.lineTo(250, 145);
+        ctx.closePath();
+        ctx.fill();
+
+        if (caption) {
+          caption.textContent = mode === "gray"
+            ? "Mode: Grayscale Luminance (0.299R + 0.587G + 0.114B)"
+            : "Mode: Citra RGB Asli (360 × 190 px)";
+        }
+      }
+    }
+
+    switchButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        renderProject(btn.getAttribute("data-id"));
+      });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialProject = params.get("proyek") || "praktek11";
+    renderProject(initialProject);
+  </script>
+</body>
+</html>
